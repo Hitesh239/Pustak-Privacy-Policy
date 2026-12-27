@@ -1,401 +1,593 @@
-/* 
- * Official Pustak & Material You (Material 3) Design System
- * Palette: Google Ice Blue (#A8C7FA) & Graphite (#131314)
- * Typography: Plus Jakarta Sans, Outfit & Inter
+/*
+ * Pustak's design language for the policy pages: lime पु on cobalt.
+ * The values are those of tokens.css in the Chrome extension, which the Android app shares.
+ *
+ * Every page is built from two grounds: `canvas` behind everything, and sheets of `card` on top of it. Things stand
+ * out by that step in tone, not by outlines or shadows.
  */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
 
-:root {
-  /* Surface Tones: Official Google Graphite Canvas & Slate Containers */
-  --md-sys-color-surface: #131314;
-  --md-sys-color-surface-dim: #0E0E0F;
-  --md-sys-color-surface-bright: #1E1F20;
-  --md-sys-color-surface-container-lowest: #0E0E0F;
-  --md-sys-color-surface-container-low: #18191A;
-  --md-sys-color-surface-container: #1E1F20;
-  --md-sys-color-surface-container-high: #282A2C;
-  --md-sys-color-surface-container-highest: #333538;
-
-  /* Primary Accent: Google Ice Blue */
-  --md-sys-color-primary: #A8C7FA;
-  --md-sys-color-on-primary: #042B59;
-  --md-sys-color-primary-container: #1A273D;
-  --md-sys-color-on-primary-container: #D3E3FD;
-
-  /* Secondary Neutral Tones */
-  --md-sys-color-secondary: #C4C7C5;
-  --md-sys-color-on-secondary: #2D312E;
-  --md-sys-color-secondary-container: #282A2C;
-  --md-sys-color-on-secondary-container: #E3E3E3;
-
-  /* Typography & Outlines */
-  --md-sys-color-on-surface: #E3E3E3;
-  --md-sys-color-on-surface-variant: #C4C7C5;
-  --md-sys-color-outline: #8E918F;
-  --md-sys-color-outline-variant: #282A2C;
-
-  /* Typography */
-  --font-brand: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-plain: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-  /* Shadows & Shapes */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-full: 9999px;
+/* Google Sans Flex (SIL Open Font License), served from here so that no page asks another server for anything */
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('assets/google-sans-flex.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
 }
 
-* {
+:root {
+  color-scheme: light dark;
+  --font: 'Google Sans Flex', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --canvas: #f1f0fb;
+  --card: #ffffff;
+  --badge: #bdc2ff;
+  --on-badge: #000668;
+  --line: #ecebf5;
+  --primary: #2335d9;
+  --primary-container: #2335d9;
+  --on-primary-container: #ffffff;
+  --secondary-container: #d2d4ff;
+  --on-secondary-container: #0012a0;
+  --on-surface: #1a1b24;
+  --on-surface-variant: #565768;
+
+  --spatial-fast: 350ms cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --effects-fast: 150ms cubic-bezier(0.31, 0.94, 0.34, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0d0e16;
+    --card: #181922;
+    --line: #24252f;
+    --primary: #bdc2ff;
+    --secondary-container: #394084;
+    --on-secondary-container: #dfe0ff;
+    --on-surface: #e6e4f0;
+    --on-surface-variant: #a9a9bc;
+  }
+}
+
+/* Constitution of India is of the same family, in a blue of its own: Color.kt of that app */
+.constitution {
+  --canvas: #f2f5fa;
+  --line: #e5eaf3;
+  --primary: #1a56db;
+  --primary-container: #1a56db;
+  --secondary-container: #dce8ff;
+  --on-secondary-container: #001b4d;
+  --on-surface: #141821;
+  --on-surface-variant: #444b58;
+  --badge: #99beff;
+  --on-badge: #001b4d;
+}
+
+@media (prefers-color-scheme: dark) {
+  .constitution {
+    --canvas: #0c0e12;
+    --card: #1a1d24;
+    --line: #282d38;
+    --primary: #99beff;
+    --primary-container: #0a4396;
+    --secondary-container: #314660;
+    --on-secondary-container: #e3ecf8;
+    --on-surface: #e6e9f2;
+    --on-surface-variant: #c1c7d4;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--canvas);
+  color: var(--on-surface);
+  font: 400 1rem/1.625rem var(--font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  font-family: var(--font-plain);
-  background-color: var(--md-sys-color-surface);
-  color: var(--md-sys-color-on-surface);
-  line-height: 1.6;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow-x: hidden;
+a {
+  color: var(--primary);
+  font-weight: 500;
+  text-underline-offset: 2px;
 }
 
-/* Material Symbols Rounded Utility */
-.material-symbols-rounded {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  vertical-align: middle;
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
-.material-symbols-rounded.filled {
-  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+p,
+li {
+  text-wrap: pretty;
 }
 
-/* Bugdroid Android Vector Icon */
-.android-icon {
-  display: inline-block;
-  vertical-align: middle;
+img,
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
   fill: currentColor;
 }
 
-/* Ambient Radial Glow */
-.ambient-glow {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1000px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(168, 199, 250, 0.06) 0%, rgba(8, 66, 160, 0.02) 45%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Top App Bar */
-.m3-top-bar {
-  height: 64px;
-  background-color: rgba(19, 19, 20, 0.88);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
-  display: flex;
-  align-items: center;
-  padding: 0 24px;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-.m3-top-bar-inner {
-  max-width: 920px;
+.wrap {
   width: 100%;
-  margin: 0 auto;
+  max-width: 1088px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ─── Top bar ─────────────────────────────────────────────── */
+
+.top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  min-height: 80px;
 }
 
-.m3-brand-group {
+.brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  border-radius: 10px;
+  color: var(--on-surface);
+  font-size: 1.25rem;
+  line-height: 1.625rem;
   text-decoration: none;
-  color: var(--md-sys-color-on-surface);
 }
 
-.m3-brand-logo {
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.m3-brand-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 8px;
-}
-
-.m3-brand-title {
-  font-family: var(--font-brand);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
-}
-
-.m3-nav-pill {
+.button {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: var(--radius-full);
-  background-color: var(--md-sys-color-surface-container-high);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  color: var(--md-sys-color-on-surface);
-  font-size: 13px;
-  font-weight: 600;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  border-radius: 28px;
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
   text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  transition: scale var(--spatial-fast), border-radius var(--spatial-fast);
 }
 
-.m3-nav-pill:hover {
-  background-color: var(--md-sys-color-surface-container-highest);
-  border-color: var(--md-sys-color-primary);
-  color: var(--md-sys-color-primary);
-  transform: translateX(-2px);
+.button.is-strong {
+  min-height: 52px;
+  padding: 0 24px 0 20px;
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 1rem;
 }
 
-/* Page Layout */
-.m3-main-container {
-  max-width: 920px;
-  width: 100%;
-  margin: 36px auto 68px;
-  padding: 0 20px;
-  flex: 1;
-  position: relative;
-  z-index: 1;
-}
-
-/* M3 Hero Header Card */
-.m3-hero-card {
-  background: linear-gradient(180deg, var(--md-sys-color-surface-container) 0%, var(--md-sys-color-surface-container-low) 100%);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--radius-xl);
-  padding: 40px 36px;
-  margin-bottom: 24px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.m3-hero-card::before {
+/* Material's state layer, in the colour of the words */
+.button::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(168, 199, 250, 0.4), transparent);
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity var(--effects-fast);
 }
 
-.m3-badge {
-  display: inline-flex;
+.button:hover::before {
+  opacity: 0.08;
+}
+
+.button:active {
+  scale: 0.97;
+  border-radius: 14px;
+}
+
+/* ─── Headline ────────────────────────────────────────────── */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 16px;
-  background-color: rgba(168, 199, 250, 0.12);
-  color: var(--md-sys-color-primary);
-  border: 1px solid rgba(168, 199, 250, 0.25);
+  gap: 24px 48px;
+  padding-block: 24px 40px;
 }
 
-.m3-hero-title {
-  font-family: var(--font-brand);
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
-  line-height: 1.25;
-  margin-bottom: 10px;
-}
-
-.m3-hero-subtitle {
-  font-size: 15.5px;
-  color: var(--md-sys-color-on-surface-variant);
-  margin-bottom: 12px;
-  line-height: 1.55;
-  max-width: 680px;
-}
-
-.m3-hero-meta {
-  font-size: 13px;
-  color: var(--md-sys-color-on-surface-variant);
-  opacity: 0.7;
-}
-
-/* Callout Box (Harmonious Ice Blue Container) */
-.m3-callout {
-  background-color: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  border: 1px solid rgba(168, 199, 250, 0.3);
-  border-radius: var(--radius-md);
-  padding: 20px 24px;
-  margin-bottom: 24px;
+.platform {
   display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  box-shadow: var(--shadow-sm);
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
 }
 
-.m3-callout-icon {
-  font-size: 24px;
-  color: var(--md-sys-color-primary);
-  flex-shrink: 0;
-  margin-top: 2px;
+h1 {
+  max-width: 17em;
+  font-size: clamp(2rem, 5vw, 2.8125rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.m3-callout h3 {
-  font-family: var(--font-brand);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--md-sys-color-primary);
+.lead {
+  max-width: 36em;
+  margin-top: 16px;
+  color: var(--on-surface-variant);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.updated {
+  margin-top: 12px;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.picture {
+  width: 260px;
+  height: auto;
+}
+
+.picture.is-app-icon {
+  width: 144px;
+  margin-inline: 48px;
+}
+
+/* ─── The list of policies ────────────────────────────────── */
+
+.policies {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 56px;
+  list-style: none;
+}
+
+.policy {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 8px;
+  background-color: var(--card);
+  color: var(--on-surface);
+  font-weight: 400;
+  text-decoration: none;
+  transition: border-radius var(--spatial-fast), background-color var(--effects-fast);
+}
+
+.policies > :first-child > .policy {
+  border-start-start-radius: 28px;
+  border-start-end-radius: 28px;
+}
+
+.policies > :last-child > .policy {
+  border-end-start-radius: 28px;
+  border-end-end-radius: 28px;
+}
+
+.policy:hover {
+  background-color: color-mix(in srgb, var(--on-surface) 5%, var(--card));
+}
+
+.policies > li > .policy:active {
+  border-radius: 28px;
+}
+
+.policy > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.policy .platform {
   margin-bottom: 4px;
 }
 
-.m3-callout p {
-  font-size: 14px;
-  color: var(--md-sys-color-on-primary-container);
-  line-height: 1.55;
-  margin: 0;
+.policy h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.625rem;
 }
 
-/* Section Cards */
-.m3-section-card {
-  background-color: var(--md-sys-color-surface-container-low);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--radius-lg);
-  padding: 28px 32px;
-  margin-bottom: 18px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+.policy p {
+  max-width: 48em;
+  margin-top: 4px;
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
 }
 
-.m3-section-card:hover {
-  border-color: rgba(168, 199, 250, 0.3);
+.policy > .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--on-surface-variant);
 }
 
-.m3-section-heading {
-  font-family: var(--font-brand);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--md-sys-color-primary);
-  margin-bottom: 16px;
+/* ─── A policy ────────────────────────────────────────────── */
+
+.document {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.contents {
+  position: sticky;
+  top: 24px;
+}
+
+.contents ol {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
-  padding-bottom: 12px;
-  letter-spacing: -0.01em;
-}
-
-.m3-section-heading .material-symbols-rounded {
-  font-size: 20px;
-  color: var(--md-sys-color-primary);
-}
-
-p {
-  font-size: 14.5px;
-  color: var(--md-sys-color-on-surface-variant);
-  line-height: 1.6;
-  margin-bottom: 14px;
-}
-
-ul {
+  flex-direction: column;
+  gap: 2px;
   list-style: none;
-  margin-bottom: 14px;
 }
 
-li {
+.contents a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 22px;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-decoration: none;
+  transition: background-color var(--effects-fast), color var(--effects-fast);
+}
+
+.contents a:hover {
+  background-color: color-mix(in srgb, var(--on-surface) 6%, transparent);
+}
+
+.contents a[aria-current] {
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.sheet {
+  padding: 16px 48px;
+  border-radius: 28px;
+  background-color: var(--card);
+}
+
+.promise {
+  display: flex;
+  gap: 20px;
+  margin: 16px -32px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.promise .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.promise h2 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding-block: 32px;
+  scroll-margin-top: 8px;
+}
+
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+
+/* The number of a section, as the number of a chapter in Pustak: on a Material shape */
+.number {
   position: relative;
-  padding-left: 24px;
-  margin-bottom: 10px;
-  font-size: 14.5px;
-  color: var(--md-sys-color-on-surface-variant);
-  line-height: 1.55;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--on-badge);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem;
 }
 
-li::before {
-  content: '•';
+.number svg {
   position: absolute;
-  left: 8px;
-  color: var(--md-sys-color-primary);
-  font-size: 16px;
-  line-height: 1;
+  inset: 0;
+  fill: var(--badge);
+}
+
+.number span {
+  position: relative;
+}
+
+.section h2 {
+  align-self: center;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.875rem;
+  text-wrap: balance;
+}
+
+.section > div {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 42em;
+  color: var(--on-surface-variant);
+}
+
+.section strong {
+  color: var(--on-surface);
+  font-weight: 500;
+}
+
+.facts {
+  align-self: stretch;
+  list-style: none;
+}
+
+.facts li {
+  padding-block: 12px;
+}
+
+.facts li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* What the line is about, over what is said of it, as in the settings of Pustak */
+.facts .about {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--on-surface);
+  font-weight: 500;
 }
 
 code {
-  background-color: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-primary);
-  border: 1px solid var(--md-sys-color-outline-variant);
   padding: 2px 7px;
   border-radius: 6px;
-  font-size: 13px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background-color: var(--canvas);
+  color: var(--on-surface);
+  font: 500 0.875em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
 }
 
-a {
-  color: var(--md-sys-color-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.15s ease;
+.section .button {
+  margin-top: 8px;
 }
 
-a:hover {
-  color: #FFFFFF;
-}
+/* ─── Footer ──────────────────────────────────────────────── */
 
-/* Footer */
 footer {
-  background-color: var(--md-sys-color-surface-container-lowest);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
-  padding: 32px 24px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--md-sys-color-on-surface-variant);
-  position: relative;
-  z-index: 1;
+  margin-top: auto;
+  padding-block: 8px 40px;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
 }
 
-footer a {
-  color: var(--md-sys-color-primary);
-  text-decoration: none;
+/* ─── Small windows ───────────────────────────────────────── */
+
+@media (max-width: 899.98px) {
+  .document {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contents {
+    display: none;
+  }
 }
 
-footer a:hover {
-  text-decoration: underline;
+@media (max-width: 639.98px) {
+  .wrap {
+    padding-inline: 16px;
+  }
+  .top-bar {
+    min-height: 72px;
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 8px 28px;
+  }
+  .picture {
+    order: -1;
+    width: 200px;
+    margin-inline: auto;
+  }
+  .picture.is-app-icon {
+    width: 104px;
+    margin: 8px auto;
+  }
+  .lead {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .policy {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+  .policy > img {
+    width: 48px;
+    height: 48px;
+  }
+  .policy > .icon {
+    display: none;
+  }
+  .sheet {
+    padding: 8px 20px;
+  }
+  .promise {
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 -12px;
+    margin-top: 4px;
+    padding: 20px;
+  }
+  .section {
+    gap: 12px 14px;
+    padding-block: 28px;
+  }
+  .section > div {
+    grid-column: 1 / -1;
+  }
+  .section h2 {
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+  }
 }
 
-@media (max-width: 640px) {
-  .m3-hero-card { padding: 24px 20px; border-radius: 18px; }
-  .m3-hero-title { font-size: 24px; }
-  .m3-section-card { padding: 20px; border-radius: 16px; }
-  .m3-top-bar { padding: 0 16px; }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .top-bar .button,
+  .contents,
+  .picture {
+    display: none;
+  }
+  .document {
+    display: block;
+  }
 }
